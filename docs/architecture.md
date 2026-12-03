@@ -34,8 +34,8 @@ flowchart LR
 - `tests/` — one xUnit v3 test project per package (`<Package>.Tests`), plus `Suwbackkit.Gate`: the .NET guards of `Suwgate.Architecture` and `Suwgate.Database` run on the kit.
 - `docs/` — this file and the specs: drafts in `draft/spec/`, built features in `visual/spec/`.
 - `.github/workflows/ci.yml` — the gate and the consumer test (the template's gate on these packages), both suwgate's reusable workflow, on every push and pull request; on a version tag packing and publishing, which wait for both.
-- `.claude/` — the committed Claude Code settings: `suwgate hook stop` runs the quick gate after a turn, `suwgate hook guard-edit` protects the gate and the generated files (`ALLOW_GATE_EDIT=1 claude` lifts the first).
-- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is staged, then the quick gate); `just sync` enables it.
+- `.claude/` — the committed Claude Code settings: `suwgate hook stop` runs the quick gate after a turn, `guard-edit` protects the gate and the generated files (`ALLOW_GATE_EDIT=1 claude` lifts the first), `guard-pr` refuses a push or pull request without a ship record.
+- `.githooks/` — `pre-commit` runs `suwgate hook pre-commit` (gitleaks on what is staged, then the quick gate), `pre-push` runs `suwgate hook pre-push` (refuses a branch with no ship record of `suwgate ship`); `just sync` enables them.
 - `.config/` — `dotnet-tools.json`: the pinned CSharpier.
 - `.vscode/` — recommended extensions, formatter, file nesting and tasks that run the gate. No style rules: they live in `.editorconfig`, where CSharpier reads its width too.
 
