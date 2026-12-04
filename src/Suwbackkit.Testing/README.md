@@ -16,8 +16,9 @@ the app's fixture keeps its own skipping and lifetime.
   `eval "$(<app>.Web/node_modules/.bin/suwgate dev checkout-env)"`, which names the checkout's own databases, or to run the gate.
   `RefuseSharedDatabase(testConnectionString, testDirectory)` takes both from the caller, for a test of the fixture.
 - **`CapturedLogs`**, an `ILoggerProvider` that keeps every entry in memory as a `CapturedLog` (category, level, message, and the
-  `TraceId` of the scope it was written in, the one ASP.NET Core opens per request), so a test can assert that a request's error
-  was logged with the trace id the response carries.
+  `TraceId` of the scope it was written in, the one ASP.NET Core opens per request, and as `Exception` the text of the exception
+  passed to the logger, with its inner exceptions and stack trace, or null), so a test can assert that a request's error was
+  logged with the trace id the response carries, or that a secret appears in neither the message nor the exception of any entry.
 - **`MappedRoutes.Of(app.Services)`** lists every route a started test server maps, one `METHOD /pattern` each (`GET /api/bots/{bot}`),
   route constraints stripped (`{id:guid}` is `{id}`), in ordinal order: the input of a test that every route has its CLI command or
   says why not, which walks the CLI with `Suwbackkit.Cli`'s `CommandTree`.
