@@ -27,6 +27,21 @@ public sealed partial class CapturedLogsTests
     }
 
     [Fact]
+    public void An_entry_keeps_the_text_of_the_logged_exception_with_its_inner_exceptions()
+    {
+        using var logs = new CapturedLogs();
+        var logger = logs.CreateLogger("Notes");
+        var failure = new InvalidOperationException("Saving failed", new HttpRequestException("Rejected token xoxb-123"));
+
+        SavingFailed(logger, failure);
+
+        var entry = Assert.Single(logs.Entries);
+        Assert.Equal("Saving the note failed", entry.Message);
+        Assert.Equal(failure.ToString(), entry.Exception);
+        Assert.Contains("Rejected token xoxb-123", entry.Exception, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void The_entries_are_a_copy_that_later_logs_do_not_change()
     {
         using var logs = new CapturedLogs();
@@ -45,6 +60,9 @@ public sealed partial class CapturedLogsTests
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "The note {Id} is missing")]
     private static partial void NoteMissing(ILogger logger, int id);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Saving the note failed")]
+    private static partial void SavingFailed(ILogger logger, Exception exception);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "first")]
     private static partial void First(ILogger logger);

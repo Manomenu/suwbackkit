@@ -55,7 +55,10 @@ public sealed class CapturedLogs : ILoggerProvider, ISupportExternalScope
             Func<TState, Exception?, string> formatter
         )
         {
-            var entry = new CapturedLog(category, logLevel, formatter(state, exception), owner.CurrentTraceId());
+            var entry = new CapturedLog(category, logLevel, formatter(state, exception), owner.CurrentTraceId())
+            {
+                Exception = exception?.ToString(),
+            };
             lock (owner.entries)
             {
                 owner.entries.Add(entry);
