@@ -3,7 +3,7 @@
 ## Requirements
 
 - The .NET SDK from `global.json` (tests run on Microsoft.Testing.Platform) and `just`.
-- Node 24 and pnpm 11 (`corepack enable`): the gate is the npm package `@maniumek/suwgate`, the only thing `package.json` installs.
+- Node 24 and pnpm 12 (`corepack enable`): the gate is the npm package `@maniumek/suwgate`, the only thing `package.json` installs.
 - For the full gate: `shellcheck`, `gitleaks`, `unzip` (the pack step reads each package's dependencies), and `python3` with `curl`
   (the `criteria` step downloads its pinned `vdoc.py` once). A missing tool is SKIP locally, a failure in CI, and the report ends with
   `NOT VERIFIED: <steps>`.
