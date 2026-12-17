@@ -32,7 +32,7 @@ exceptions:
     target: compose.yaml
     reason: the PostgreSQL tests start their own postgres with Testcontainers, so there is no compose database to describe
 settings:
-  hooks:
-    protected: [tests/Suwbackkit.Gate/**]
+  gate-changes:
+    files: [tests/Suwbackkit.Gate/**]
   docs-paths:
     ignore: [appsettings.json, artifacts/]

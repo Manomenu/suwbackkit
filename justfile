@@ -9,7 +9,7 @@ default:
 check:
     @pnpm exec suwgate check
 
-# The quick gate (suwgate check --quick): the guards and what changed since master; the Claude Code Stop hook runs it
+# The quick gate (suwgate check --quick): the guards and what changed since master; the Claude Code Stop hook runs it after a turn that left uncommitted changes
 [group('maintenance')]
 check-quick:
     @pnpm exec suwgate check --quick
