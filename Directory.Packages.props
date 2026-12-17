@@ -4,8 +4,8 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup Label="gate">
-    <PackageVersion Include="Suwgate.Architecture" Version="0.4.0" />
-    <PackageVersion Include="Suwgate.Database" Version="0.4.0" />
+    <PackageVersion Include="Suwgate.Architecture" Version="0.4.1" />
+    <PackageVersion Include="Suwgate.Database" Version="0.4.1" />
   </ItemGroup>
   <ItemGroup Label="build">
     <PackageVersion Include="MinVer" Version="8.0.0" />
